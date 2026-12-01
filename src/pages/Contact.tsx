@@ -3,6 +3,7 @@ import { useSearchParams } from 'react-router-dom'
 import { site } from '../data/site'
 import { serviceGroups } from '../data/services'
 import { SocialIcon } from '../components/Icons'
+import { DateField } from '../components/DateField'
 
 export default function Contact() {
   const [params] = useSearchParams()
@@ -100,12 +101,7 @@ export default function Contact() {
               ))}
             </select>
           </div>
-          <div className="field">
-            <label htmlFor="date">
-              Date needed <span className="optional">(optional)</span>
-            </label>
-            <input id="date" name="date" type="date" />
-          </div>
+          <DateField name="date" label="Date needed" optional />
         </div>
         <div className="field">
           <label htmlFor="message">Project details</label>
