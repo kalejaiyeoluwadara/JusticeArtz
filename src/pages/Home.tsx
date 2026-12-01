@@ -33,7 +33,7 @@ export default function Home() {
           <p className="eyebrow gradient-text">{site.brand}</p>
           <h1 className="headline-hero hero__title">
             <span className="line">
-              <span>Drawn in graphite.</span>
+              <span>Drawn in charcoal and graphite pencils.</span>
             </span>
             <span className="line" style={{ ['--l' as string]: 1 }}>
               <span>Shot in light.</span>
