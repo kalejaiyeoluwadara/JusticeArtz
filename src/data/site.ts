@@ -5,7 +5,7 @@ export const site = {
   brand: 'Justice',
   tagline: 'Drawn in charcoal and graphite pencils. Shot in light.',
   location: 'Nigeria', // TODO: confirm city
-  email: 'hello@justicemedia.example', // TODO: real email
+  email: 'oyegunletosin14@gmail.com',
   phone: '+234 000 000 0000', // TODO: real phone / WhatsApp
   whatsapp: '', // TODO: e.g. "2348000000000" — enables the WhatsApp button
   socials: [
