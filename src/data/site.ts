@@ -10,6 +10,7 @@ export const site = {
   whatsapp: '', // TODO: e.g. "2348000000000" — enables the WhatsApp button
   socials: [
     { label: 'Instagram', handle: '@justicemedia_', href: 'https://www.instagram.com/justicemedia_/' },
+    { label: 'TikTok', handle: '@oyegunletosin', href: 'https://www.tiktok.com/@oyegunletosin' },
     { label: 'YouTube', handle: 'Justice', href: '#' }, // TODO: channel URL
     { label: 'Facebook', handle: 'Justice', href: '#' }, // TODO: page URL
   ],

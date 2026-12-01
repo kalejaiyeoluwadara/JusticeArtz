@@ -10,6 +10,13 @@ export const SocialIcon = ({ name }: { name: string }) => {
           <circle cx="17.5" cy="6.5" r="0.6" fill="currentColor" />
         </svg>
       )
+    case 'TikTok':
+      return (
+        <svg {...base}>
+          <path d="M14 3.5v11.25a3.75 3.75 0 1 1-3.75-3.75" />
+          <path d="M14 3.5c.4 2.6 2.3 4.4 5 4.6" />
+        </svg>
+      )
     case 'YouTube':
       return (
         <svg {...base}>
