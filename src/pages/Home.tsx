@@ -10,6 +10,7 @@ import { finishFor } from '../components/media'
 import { FilmPlayer, VideoFrame } from '../components/VideoFrame'
 import { Modal } from '../components/Modal'
 import { Gallery } from '../components/Gallery'
+import { Particles } from '../components/Particles'
 import { Compare, MoreLink } from '../components/Compare'
 import { ScrollWords, ScrollZoom } from '../motion/scroll'
 import { useHeroScroll } from '../motion/hooks'
@@ -27,6 +28,7 @@ export default function Home() {
     <>
       {/* Hero */}
       <section className="hero" ref={hero}>
+        <Particles />
         <motion.div className="hero__copy enter" style={heroMotion.copy}>
           <p className="eyebrow gradient-text">{site.brand}</p>
           <h1 className="headline-hero hero__title">
