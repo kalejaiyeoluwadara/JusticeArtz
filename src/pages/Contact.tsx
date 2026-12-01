@@ -30,11 +30,14 @@ export default function Contact() {
   }
 
   return (
-    <section className="contact">
+    <section className="section">
+      <div className="container--wide contact">
       <div className="contact__intro">
         <p className="eyebrow">Contact</p>
-        <h1 className="display h1">Start a booking</h1>
-        <p className="lede">Tell Tosin what you have in mind. You will get a reply with availability and a quote.</p>
+        <h1 className="headline" style={{ marginBottom: 20 }}>
+          Let's make something.
+        </h1>
+        <p className="subhead">Tell Tosin what you have in mind. You'll get a reply with availability and a quote.</p>
         <ul className="contact__direct">
           <li>
             <span className="label">Email</span>
@@ -117,6 +120,7 @@ export default function Contact() {
           </p>
         )}
       </form>
+      </div>
     </section>
   )
 }

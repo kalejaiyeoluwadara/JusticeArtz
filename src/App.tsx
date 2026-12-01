@@ -9,13 +9,15 @@ import Contact from './pages/Contact'
 
 function NotFound() {
   return (
-    <header className="page-head page-head--center">
+    <header className="page-head page-head--404">
       <p className="eyebrow">404</p>
-      <h1 className="display h1">This wall is empty</h1>
-      <p className="lede">The page you're looking for doesn't exist.</p>
-      <Link to="/" className="btn">
-        Back to home
-      </Link>
+      <h1 className="headline-hero">This wall is empty.</h1>
+      <p className="subhead">The page you're looking for doesn't exist.</p>
+      <div className="ctas">
+        <Link to="/" className="btn">
+          Back to home
+        </Link>
+      </div>
     </header>
   )
 }

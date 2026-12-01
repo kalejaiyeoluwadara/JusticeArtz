@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import { site } from '../data/site'
 import { Frame } from '../components/Frame'
-import { Arrow } from '../components/Icons'
+import { MoreLink } from '../components/Compare'
 import type { Artwork } from '../data/artworks'
 
 // TODO: replace with a real photo of Tosin (set `image`).
@@ -11,7 +11,7 @@ const portrait: Artwork = {
   category: 'Portraits',
   medium: 'Self-portrait',
   size: '',
-  year: new Date().getFullYear(),
+  year: 0,
   sketch: 'portrait',
   orientation: 'portrait',
 }
@@ -19,37 +19,51 @@ const portrait: Artwork = {
 export default function About() {
   return (
     <>
-      <section className="about">
-        <div className="about__piece">
-          <Frame art={portrait} finish="oak" showLabel={false} />
+      <section className="section">
+        <div className="container--wide about">
+          <div className="about__piece">
+            <Frame art={portrait} finish="gesso" showLabel={false} />
+          </div>
+          <div className="about__copy">
+            <p className="eyebrow">About</p>
+            <h1 className="headline" style={{ marginBottom: 28 }}>
+              Patience, <span className="gradient-text">in two mediums.</span>
+            </h1>
+            {/* TODO: replace with Tosin's own words */}
+            <p>
+              <strong>{site.name}, known online as {site.brand},</strong> works in two crafts: realistic pencil drawing and
+              filmmaking.
+            </p>
+            <p>
+              His drawings start with a photo and end hours later as graphite on paper, layered until skin, fabric and
+              light look real enough to touch. His films bring the same patience to framing, light and the small moments
+              most people miss.
+            </p>
+            <div className="ctas" style={{ justifyContent: 'flex-start' }}>
+              <Link to="/contact" className="btn">
+                Work with Tosin
+              </Link>
+              <MoreLink to="/art">See the work</MoreLink>
+            </div>
+          </div>
         </div>
-        <div className="about__copy">
-          <p className="eyebrow">About</p>
-          <h1 className="display h1">{site.name}</h1>
-          {/* TODO: replace with Tosin's own words */}
-          <p className="lede">
-            Tosin, known online as {site.brand}, works across two crafts: realistic pencil drawing and filmmaking.
-          </p>
-          <p>
-            His drawings start with a photo and end hours later as graphite on paper, built up in layers until skin, fabric
-            and light look real enough to touch. His films use the same patience, telling stories through framing, light
-            and the small moments most people miss.
-          </p>
-          <p>
-            He takes portrait commissions and films weddings, events, music videos and brand stories.
-          </p>
-          <dl className="specs specs--about">
+      </section>
+
+      <section className="section section--tight">
+        <dl className="container--wide facts">
+          <div className="fact reveal">
             <dt>Drawing</dt>
-            <dd>Graphite, charcoal, pencil on paper</dd>
+            <dd>Graphite, charcoal and pencil on paper</dd>
+          </div>
+          <div className="fact reveal">
             <dt>Film</dt>
-            <dd>Directing, cinematography, editing, colour</dd>
+            <dd>Directing, camera, editing and colour</dd>
+          </div>
+          <div className="fact reveal">
             <dt>Based in</dt>
             <dd>{site.location}</dd>
-          </dl>
-          <Link to="/contact" className="btn">
-            Work with Tosin <Arrow />
-          </Link>
-        </div>
+          </div>
+        </dl>
       </section>
     </>
   )

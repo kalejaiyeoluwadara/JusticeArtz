@@ -17,33 +17,41 @@ export default function Films() {
   return (
     <>
       <header className="page-head">
-        <p className="eyebrow eyebrow--rec">Films</p>
-        <h1 className="display h1">Moving pictures</h1>
-        <p className="lede">Weddings, music videos, documentaries and brand films, shot and edited by Tosin.</p>
+        <p className="eyebrow">Films</p>
+        <h1 className="headline-hero">Stories, in motion.</h1>
+        <p className="subhead">Weddings, music videos, documentaries and brand films, shot and edited by Tosin.</p>
       </header>
 
-      <section className="section section--tight">
-        <VideoFrame film={featured} size="feature" onPlay={setPlaying} />
+      <section className="section section--tight" style={{ paddingTop: 0 }}>
+        <div className="container--wide">
+          <VideoFrame film={featured} size="feature" onPlay={setPlaying} />
+        </div>
       </section>
 
-      <div className="chips" role="group" aria-label="Filter films">
-        {(['All', ...filmTypes] as Filter[]).map((c) => (
-          <button key={c} type="button" className="chip" aria-pressed={filter === c} onClick={() => setFilter(c)}>
-            {c}
-          </button>
-        ))}
-      </div>
-
       <section className="section section--tight">
-        {rest.length ? (
-          <div className="reel-grid">
-            {rest.map((f) => (
-              <VideoFrame key={f.id} film={f} onPlay={setPlaying} />
-            ))}
+        <div className="container--wide">
+          <h2 className="headline-sm center" style={{ marginBottom: 28 }}>
+            All films
+          </h2>
+          <div className="segmented-wrap">
+            <div className="segmented" role="group" aria-label="Filter films">
+              {(['All', ...filmTypes] as Filter[]).map((c) => (
+                <button key={c} type="button" className="segment" aria-pressed={filter === c} onClick={() => setFilter(c)}>
+                  {c}
+                </button>
+              ))}
+            </div>
           </div>
-        ) : (
-          <p className="empty">No {filter.toLowerCase()} films yet. Pick another category above.</p>
-        )}
+          {rest.length ? (
+            <div className="reel-grid">
+              {rest.map((f) => (
+                <VideoFrame key={f.id} film={f} onPlay={setPlaying} />
+              ))}
+            </div>
+          ) : (
+            <p className="center muted">No {filter.toLowerCase()} films yet. Choose another category.</p>
+          )}
+        </div>
       </section>
 
       <Modal open={!!playing} onClose={() => setPlaying(null)} label={playing?.title ?? 'Film'} wide>

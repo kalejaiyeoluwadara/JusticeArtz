@@ -10,16 +10,40 @@ const links = [
   { to: '/films', label: 'Films' },
   { to: '/services', label: 'Services' },
   { to: '/about', label: 'About' },
+  { to: '/contact', label: 'Contact' },
 ]
+
+/** Fades `.reveal` elements in as they scroll into view. */
+function useReveal(key: string) {
+  useEffect(() => {
+    const els = document.querySelectorAll<HTMLElement>('.reveal:not(.is-in)')
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {
+      els.forEach((el) => el.classList.add('is-in'))
+      return
+    }
+    const io = new IntersectionObserver(
+      (entries) =>
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            e.target.classList.add('is-in')
+            io.unobserve(e.target)
+          }
+        }),
+      { rootMargin: '0px 0px -12% 0px' },
+    )
+    els.forEach((el) => io.observe(el))
+    return () => io.disconnect()
+  }, [key])
+}
 
 export function Layout() {
   const [open, setOpen] = useState(false)
   const { pathname } = useLocation()
 
-  // Reset scroll on navigation; the mobile menu closes via the nav's click handler.
   useEffect(() => {
     window.scrollTo({ top: 0 })
   }, [pathname])
+  useReveal(pathname)
 
   return (
     <>
@@ -27,37 +51,38 @@ export function Layout() {
         Skip to content
       </a>
       <header className="nav">
-        <Link to="/" className="brand" aria-label={`${site.brand} — home`}>
-          <span className="brand__mark" aria-hidden="true">JM</span>
-          <span className="brand__name">{site.brand}</span>
-        </Link>
-        <button
-          type="button"
-          className="nav__toggle"
-          aria-expanded={open}
-          aria-controls="primary-nav"
-          onClick={() => setOpen((o) => !o)}
-        >
-          <span className="sr-only">{open ? 'Close menu' : 'Open menu'}</span>
-          <span className="nav__bars" aria-hidden="true" />
-        </button>
-        <nav
-          id="primary-nav"
-          className={`nav__links${open ? ' is-open' : ''}`}
-          aria-label="Main"
-          onClick={(e) => {
-            if ((e.target as HTMLElement).closest('a')) setOpen(false)
-          }}
-        >
-          {links.map((l) => (
-            <NavLink key={l.to} to={l.to} className="nav__link">
-              {l.label}
-            </NavLink>
-          ))}
-          <NavLink to="/contact" className="btn btn--small">
-            Book Tosin
-          </NavLink>
-        </nav>
+        <div className="nav__inner">
+          <Link to="/" className="brand" aria-label={`${site.brand} home`}>
+            {site.brand}
+          </Link>
+          <button
+            type="button"
+            className="nav__toggle"
+            aria-expanded={open}
+            aria-controls="primary-nav"
+            onClick={() => setOpen((o) => !o)}
+          >
+            <span className="sr-only">{open ? 'Close menu' : 'Open menu'}</span>
+            <span className="nav__bars" aria-hidden="true" />
+          </button>
+          <nav
+            id="primary-nav"
+            className={`nav__links${open ? ' is-open' : ''}`}
+            aria-label="Main"
+            onClick={(e) => {
+              if ((e.target as HTMLElement).closest('a')) setOpen(false)
+            }}
+          >
+            {links.map((l) => (
+              <NavLink key={l.to} to={l.to} className="nav__link">
+                {l.label}
+              </NavLink>
+            ))}
+            <Link to="/contact" className="btn btn--small">
+              Book
+            </Link>
+          </nav>
+        </div>
       </header>
 
       <main id="main">
@@ -66,23 +91,28 @@ export function Layout() {
 
       <footer className="footer">
         <div className="footer__inner">
-          <div>
-            <p className="footer__brand">{site.brand}</p>
-            <p className="footer__line">Pencil drawings &amp; films by {site.name}.</p>
+          <div className="footer__top">
+            <ul className="footer__nav">
+              {links.map((l) => (
+                <li key={l.to}>
+                  <Link to={l.to}>{l.label}</Link>
+                </li>
+              ))}
+            </ul>
+            <ul className="footer__socials">
+              {site.socials.map((s) => (
+                <li key={s.label}>
+                  <a href={s.href} target="_blank" rel="noreferrer" aria-label={`${s.label}: ${s.handle}`}>
+                    <SocialIcon name={s.label} />
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
-          <ul className="footer__socials">
-            {site.socials.map((s) => (
-              <li key={s.label}>
-                <a href={s.href} target="_blank" rel="noreferrer" aria-label={`${s.label} — ${s.handle}`}>
-                  <SocialIcon name={s.label} />
-                </a>
-              </li>
-            ))}
-          </ul>
+          <p className="footer__fine">
+            Copyright © {year} {site.name} · {site.brand}. All artwork and footage remain the property of the artist.
+          </p>
         </div>
-        <p className="footer__fine">
-          © {year} {site.name}. All artwork and footage remain the property of the artist.
-        </p>
       </footer>
     </>
   )

@@ -8,105 +8,141 @@ import { Frame } from '../components/Frame'
 import { finishFor } from '../components/media'
 import { FilmPlayer, VideoFrame } from '../components/VideoFrame'
 import { Modal } from '../components/Modal'
-import { Arrow } from '../components/Icons'
-import { useSpotlight } from '../components/useSpotlight'
+import { Gallery } from '../components/Gallery'
+import { Compare, MoreLink } from '../components/Compare'
 
 export default function Home() {
-  const spot = useSpotlight<HTMLElement>()
   const [playing, setPlaying] = useState<Film | null>(null)
   const heroArt = artworks[0]
-  const selected = artworks.slice(1, 4)
   const featured = films.find((f) => f.featured) ?? films[0]
+  const secondFilm = films.find((f) => f !== featured) ?? featured
+  const drawing = serviceGroups.find((g) => g.id === 'drawing')!
 
   return (
     <>
-      <section className="hero wall" ref={spot}>
-        <div className="hero__copy">
-          <p className="eyebrow">{site.brand} — pencil artist &amp; filmmaker</p>
-          <h1 className="display hero__title">
-            Drawn in graphite.
-            <br />
-            <em>Shot in light.</em>
-          </h1>
-          <p className="lede">
-            {site.name} draws portraits by hand, one layer of pencil at a time, and makes films for weddings, artists and
-            brands.
-          </p>
-          <div className="hero__ctas">
-            <Link to="/art" className="btn">
-              See the drawings <Arrow />
-            </Link>
-            <Link to="/films" className="btn btn--ghost">
-              Watch the films
-            </Link>
-          </div>
+      {/* Hero */}
+      <section className="hero">
+        <p className="eyebrow gradient-text">{site.brand}</p>
+        <h1 className="headline-hero hero__title">
+          Drawn in graphite.
+          <br />
+          Shot in light.
+        </h1>
+        <p className="subhead" style={{ margin: '0 auto' }}>
+          Pencil portraits and films by {site.name}.
+        </p>
+        <div className="ctas">
+          <Link to="/contact" className="btn">
+            Book a commission
+          </Link>
+          <MoreLink to="/art">See the drawings</MoreLink>
         </div>
-        <div className="hero__piece">
+        <div className="hero__stage">
           <Frame art={heroArt} finish="ebony" draw />
         </div>
       </section>
 
-      <section className="section">
-        <div className="section__head">
-          <div>
-            <p className="eyebrow">On the wall</p>
-            <h2 className="display h2">Selected drawings</h2>
-          </div>
-          <Link to="/art" className="link-arrow">
-            All drawings <Arrow />
-          </Link>
-        </div>
-        <div className="hang hang--three">
-          {selected.map((a, i) => (
-            <Frame key={a.id} art={a} finish={finishFor(i + 1)} />
-          ))}
-        </div>
-      </section>
-
-      <section className="section section--screening">
-        <div className="section__head">
-          <div>
-            <p className="eyebrow eyebrow--rec">Now screening</p>
-            <h2 className="display h2">The showreel</h2>
-          </div>
-          <Link to="/films" className="link-arrow">
-            All films <Arrow />
-          </Link>
-        </div>
-        <VideoFrame film={featured} size="feature" onPlay={setPlaying} />
-      </section>
-
-      <section className="section">
-        <div className="section__head">
-          <div>
-            <p className="eyebrow">Work with Tosin</p>
-            <h2 className="display h2">Two crafts, one eye</h2>
-          </div>
-        </div>
-        <div className="crafts">
-          {serviceGroups.map((g) => (
-            <Link key={g.id} to={`/services#${g.id}`} className={`craft craft--${g.id}`}>
-              <span className="craft__kind">{g.id === 'drawing' ? 'Paper & graphite' : 'Camera & edit'}</span>
-              <h3 className="craft__title">{g.title}</h3>
-              <p>{g.intro}</p>
-              <ul>
-                {g.services.map((s) => (
-                  <li key={s.id}>{s.name}</li>
-                ))}
+      {/* Highlights */}
+      <section className="section section--tight">
+        <div className="container--wide">
+          <h2 className="headline reveal section-head">Two crafts. One eye.</h2>
+          <div className="bento">
+            <div className="tile tile--wide tile--split reveal">
+              <div>
+                <p className="tile__kicker">Pencil portraits</p>
+                <h3 className="tile__title">Every hair. Every crease. By hand.</h3>
+                <p className="tile__text">
+                  Built up in layers of graphite, from a light sketch to deep, photographic shadows.
+                </p>
+                <MoreLink to="/art">Explore the art</MoreLink>
+              </div>
+              <div className="tile__art">
+                <Frame art={artworks[1]} finish="oak" showLabel={false} />
+              </div>
+            </div>
+            <div className="tile tile--glow reveal">
+              <p className="tile__kicker">Commissions</p>
+              <h3 className="tile__title">Made from your photo.</h3>
+              <p className="tile__text">A4 to A2. One face or the whole family.</p>
+              <p className="tile__big gradient-text">A4–A2</p>
+              <MoreLink to="/services#drawing">See sizes</MoreLink>
+            </div>
+            <div className="tile reveal">
+              <p className="tile__kicker">Films</p>
+              <h3 className="tile__title">Shot, cut and graded in-house.</h3>
+              <ul className="tile__stack" aria-label="Film types">
+                <li>Weddings.</li>
+                <li>Music videos.</li>
+                <li>Documentaries.</li>
+                <li className="gradient-text">Brand films.</li>
               </ul>
-              <span className="link-arrow">
-                Services &amp; pricing <Arrow />
-              </span>
-            </Link>
-          ))}
+              <MoreLink to="/films">Watch the films</MoreLink>
+            </div>
+            <div className="tile tile--wide reveal">
+              <p className="tile__kicker">Latest film</p>
+              <h3 className="tile__title">{secondFilm.title}</h3>
+              <div className="tile__media tile__media--bare">
+                <VideoFrame film={secondFilm} onPlay={setPlaying} />
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
-      <section className="cta-band">
-        <h2 className="display h2">Have a photo worth drawing, or a day worth filming?</h2>
-        <Link to="/contact" className="btn">
-          Start a booking <Arrow />
-        </Link>
+      {/* Drawings gallery */}
+      <section className="section light" style={{ paddingLeft: 0, paddingRight: 0 }}>
+        <div className="container--wide section-head section-head--row reveal" style={{ padding: '0 var(--gutter)' }}>
+          <h2 className="headline">Selected drawings.</h2>
+          <MoreLink to="/art">View all</MoreLink>
+        </div>
+        <Gallery label="Selected drawings">
+          {artworks.map((a, i) => (
+            <div key={a.id} className="gallery__card">
+              <Frame art={a} finish={finishFor(i)} />
+            </div>
+          ))}
+        </Gallery>
+      </section>
+
+      {/* Showreel */}
+      <section className="section">
+        <div className="container--wide">
+          <div className="center section-head reveal">
+            <p className="eyebrow">Showreel</p>
+            <h2 className="headline">Stories, in motion.</h2>
+          </div>
+          <div className="reveal">
+            <VideoFrame film={featured} size="feature" onPlay={setPlaying} />
+          </div>
+        </div>
+      </section>
+
+      {/* Compare */}
+      <section className="section light">
+        <div className="container">
+          <div className="center section-head reveal">
+            <h2 className="headline">Which portrait is right for you?</h2>
+          </div>
+          <div className="reveal">
+            <Compare group={drawing} />
+          </div>
+          <p className="center" style={{ marginTop: 56 }}>
+            <MoreLink to="/services">Compare all services, including video</MoreLink>
+          </p>
+        </div>
+      </section>
+
+      {/* Finale */}
+      <section className="finale">
+        <h2 className="headline reveal">
+          Your story, <span className="gradient-text">in graphite or on film.</span>
+        </h2>
+        <div className="ctas reveal">
+          <Link to="/contact" className="btn">
+            Start a booking
+          </Link>
+          <MoreLink to="/services">See pricing</MoreLink>
+        </div>
       </section>
 
       <Modal open={!!playing} onClose={() => setPlaying(null)} label={playing?.title ?? 'Film'} wide>

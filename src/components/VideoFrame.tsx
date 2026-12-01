@@ -1,5 +1,6 @@
 import type { Film } from '../data/films'
 import { isPlayable } from './media'
+import { PlayIcon } from './Icons'
 
 interface Props {
   film: Film
@@ -10,7 +11,7 @@ interface Props {
 const posterFor = (f: Film) =>
   f.poster ?? (f.youtubeId ? `https://i.ytimg.com/vi/${f.youtubeId}/maxresdefault.jpg` : undefined)
 
-/** Video template card: a letterboxed "monitor" with timecode, REC mark and play control. */
+/** Video template tile: poster (or a colour-graded placeholder), runtime badge and a frosted play pill. */
 export function VideoFrame({ film, onPlay, size = 'card' }: Props) {
   const poster = posterFor(film)
   const playable = isPlayable(film)
@@ -21,18 +22,15 @@ export function VideoFrame({ film, onPlay, size = 'card' }: Props) {
         type="button"
         className="reel__screen"
         onClick={() => onPlay?.(film)}
-        aria-label={playable ? `Play ${film.title}` : `${film.title} — coming soon`}
+        aria-label={playable ? `Play ${film.title}` : `${film.title}, coming soon`}
       >
         {poster ? <img src={poster} alt="" loading="lazy" /> : <span className="reel__placeholder" aria-hidden="true" />}
-        <span className="reel__hud" aria-hidden="true">
-          <span className="reel__rec">{playable ? 'PLAY' : 'SOON'}</span>
-          <span className="reel__tc">00:00:00 / {film.runtime}</span>
+        <span className="reel__badge" aria-hidden="true">
+          {playable ? film.runtime : 'Coming soon'}
         </span>
-        <span className="reel__corners" aria-hidden="true" />
         <span className="reel__play" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="22" height="22">
-            <path d="M8 5.5v13l10.5-6.5z" fill="currentColor" />
-          </svg>
+          <PlayIcon size={size === 'feature' ? 16 : 12} />
+          {size === 'feature' ? 'Play the showreel' : 'Play'}
         </span>
       </button>
       <div className="reel__meta">
@@ -70,9 +68,11 @@ export function FilmPlayer({ film }: { film: Film }) {
     <div className={`player player--slate reel--${film.tone}`}>
       <span className="reel__placeholder" aria-hidden="true" />
       <div className="slate">
-        <p className="eyebrow">{film.type} · {film.year}</p>
+        <p className="slate__kicker">
+          {film.type} · {film.year}
+        </p>
         <p className="slate__title">{film.title}</p>
-        <p className="slate__note">This film is being prepared for the web. Watch more on YouTube in the meantime.</p>
+        <p className="slate__note">Coming soon. Watch more on YouTube in the meantime.</p>
       </div>
     </div>
   )

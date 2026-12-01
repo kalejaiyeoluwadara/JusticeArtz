@@ -31,5 +31,5 @@ The contact form opens the visitor's email app (no backend yet).
 
 ## Design
 
-"Graphite & Tungsten": a gallery wall at night. Gloock (display), Hanken Grotesk (body),
-JetBrains Mono (wall labels and timecodes). Tokens live at the top of `src/index.css`.
+Apple product-page conventions: SF Pro system font (Inter fallback), black and #f5f5f7 sections,
+rounded tiles, pill buttons. Tokens live at the top of `src/index.css`.

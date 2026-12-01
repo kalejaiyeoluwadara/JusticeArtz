@@ -1,4 +1,4 @@
-const base = { width: 20, height: 20, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 1.6, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const, 'aria-hidden': true }
+const base = { width: 18, height: 18, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 1.6, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const, 'aria-hidden': true }
 
 export const SocialIcon = ({ name }: { name: string }) => {
   switch (name) {
@@ -28,8 +28,15 @@ export const SocialIcon = ({ name }: { name: string }) => {
   }
 }
 
-export const Arrow = () => (
-  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true">
-    <path d="M5 12h14M13 6l6 6-6 6" />
+/** Apple-style "›" chevron used after text links. */
+export const Chevron = ({ dir = 'right' }: { dir?: 'right' | 'left' }) => (
+  <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" style={{ transform: dir === 'left' ? 'scaleX(-1)' : undefined, marginLeft: 2 }}>
+    <path d="M3 1.5 6.5 5 3 8.5" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
+)
+
+export const PlayIcon = ({ size = 14 }: { size?: number }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M7 4.8v14.4c0 .8.9 1.3 1.6.8l11-7.2c.6-.4.6-1.2 0-1.6l-11-7.2C7.9 3.5 7 4 7 4.8z" fill="currentColor" />
   </svg>
 )
