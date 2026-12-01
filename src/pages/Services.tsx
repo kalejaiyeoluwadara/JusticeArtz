@@ -11,7 +11,7 @@ export default function Services() {
 
   return (
     <>
-      <header className="page-head">
+      <header className="page-head enter">
         <p className="eyebrow">Services</p>
         <h1 className="headline-hero">Commission a piece.</h1>
         <p className="subhead">Pick a starting point. Every quote is confirmed after a short chat about what you need.</p>
@@ -25,9 +25,7 @@ export default function Services() {
               <h2 className="headline">{g.id === 'drawing' ? 'Which size is right for you?' : 'Which shoot is right for you?'}</h2>
               <p className="subhead">{g.intro}</p>
             </div>
-            <div className="reveal">
-              <Compare group={g} />
-            </div>
+            <Compare group={g} className="stagger" />
           </div>
         </section>
       ))}
@@ -37,7 +35,7 @@ export default function Services() {
           <div className="center section-head reveal">
             <h2 className="headline">From brief to delivery.</h2>
           </div>
-          <ol className="steps reveal">
+          <ol className="steps stagger">
             {process.map((p) => (
               <li key={p.title} className="step">
                 <h3 className="step__title">{p.title}</h3>
@@ -46,10 +44,10 @@ export default function Services() {
             ))}
           </ol>
 
-          <h2 className="headline-sm center" style={{ margin: '120px 0 32px' }}>
+          <h2 className="headline-sm center reveal" style={{ margin: '120px 0 32px' }}>
             Questions? Answers.
           </h2>
-          <div className="faq">
+          <div className="faq reveal">
             {faqs.map((f) => (
               <details key={f.q}>
                 <summary>{f.q}</summary>
@@ -61,8 +59,8 @@ export default function Services() {
       </section>
 
       <section className="finale">
-        <h2 className="headline">Not sure which fits?</h2>
-        <div className="ctas">
+        <h2 className="headline reveal">Not sure which fits?</h2>
+        <div className="ctas reveal">
           <Link to="/contact" className="btn">
             Describe your project
           </Link>

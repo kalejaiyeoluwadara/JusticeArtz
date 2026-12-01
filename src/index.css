@@ -32,6 +32,15 @@
   --r-tile: 28px;
   --r-card: 18px;
 
+  /* motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-soft: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --spring: linear(0, 0.12 4%, 0.42 10%, 0.76 18%, 0.96 26%, 1.035 34%, 1.045 40%, 1.02 52%, 1.003 66%, 0.998 80%, 1);
+  --dur-fast: 0.2s;
+  --dur-base: 0.45s;
+  --dur-slow: 1.1s;
+
   color-scheme: dark;
 }
 
@@ -355,6 +364,20 @@ h3 {
     padding: 11px 22px;
     align-self: flex-start;
   }
+  .nav__links.is-open > * {
+    animation: menu-in 0.5s var(--ease-out) both;
+  }
+  .nav__links.is-open > :nth-child(2) { animation-delay: 0.04s; }
+  .nav__links.is-open > :nth-child(3) { animation-delay: 0.08s; }
+  .nav__links.is-open > :nth-child(4) { animation-delay: 0.12s; }
+  .nav__links.is-open > :nth-child(5) { animation-delay: 0.16s; }
+  .nav__links.is-open > :nth-child(6) { animation-delay: 0.2s; }
+  @keyframes menu-in {
+    from {
+      opacity: 0;
+      transform: translateY(-12px);
+    }
+  }
 }
 
 /* ---------- sections ---------- */
@@ -404,15 +427,95 @@ h3 {
   gap: 24px;
 }
 
-/* scroll reveal */
+/* ---------- motion: reveal, stagger, intros ---------- */
+
+/* .reveal — fades up once on entering view; --d is set by the engine to
+   stagger siblings that arrive together. */
 .reveal {
   opacity: 0;
-  transform: translateY(20px);
-  transition: opacity 1s cubic-bezier(0.25, 0.1, 0.25, 1), transform 1s cubic-bezier(0.25, 0.1, 0.25, 1);
+  transform: translateY(32px);
+  transition:
+    opacity var(--dur-slow) var(--ease-soft) var(--d, 0ms),
+    transform var(--dur-slow) var(--ease-out) var(--d, 0ms);
 }
 .reveal.is-in {
   opacity: 1;
   transform: none;
+}
+
+/* .stagger — direct children reveal in sequence (--i set by the engine). */
+.stagger > * {
+  opacity: 0;
+  transform: translateY(32px);
+  transition:
+    opacity 0.9s var(--ease-soft),
+    transform 0.9s var(--ease-out);
+  transition-delay: calc(var(--i, 0) * 90ms);
+}
+.stagger--x > * {
+  transform: translateX(72px);
+}
+.stagger.is-in > * {
+  opacity: 1;
+  transform: none;
+}
+
+/* .enter — on-mount intro choreography for page heads. */
+.enter > * {
+  animation: enter-up 1.1s var(--ease-out) both;
+}
+.enter > :nth-child(1) { animation-delay: 0.05s; }
+.enter > :nth-child(2) { animation-delay: 0.15s; }
+.enter > :nth-child(3) { animation-delay: 0.27s; }
+.enter > :nth-child(4) { animation-delay: 0.39s; }
+.enter > :nth-child(5) { animation-delay: 0.51s; }
+.enter > :nth-child(6) { animation-delay: 0.63s; }
+@keyframes enter-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+    filter: blur(8px);
+  }
+}
+
+/* .rise — a single media element arriving after the intro copy. */
+.rise {
+  animation: rise 1.4s var(--ease-out) var(--rise-delay, 0.35s) both;
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(48px) scale(0.96);
+  }
+}
+
+/* Headline lines that slide up out of a mask. */
+.line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+.line > span {
+  display: inline-block;
+  animation: line-up 1.2s var(--ease-out) both;
+  animation-delay: calc(0.15s + var(--l, 0) * 0.12s);
+}
+@keyframes line-up {
+  from {
+    opacity: 0;
+    transform: translateY(105%);
+  }
+}
+
+/* Page transition: the incoming route fades in. */
+.page {
+  animation: page-in 0.6s var(--ease-soft) both;
+}
+@keyframes page-in {
+  from {
+    opacity: 0;
+  }
 }
 
 /* ---------- hero ---------- */
@@ -428,7 +531,12 @@ h3 {
 .hero__title {
   margin-bottom: 20px;
 }
+.hero__copy > .hero__title {
+  animation: none; /* its lines animate individually */
+}
 .hero__stage {
+  --rise-delay: 0.6s;
+  --draw-delay: 0.9s;
   position: relative;
   width: min(100%, 500px);
   margin: clamp(56px, 7vw, 88px) auto 0;
@@ -440,15 +548,6 @@ h3 {
   background: radial-gradient(closest-side, rgba(246, 192, 122, 0.22), transparent);
   filter: blur(20px);
   z-index: -1;
-}
-.hero__stage .framed {
-  animation: rise 1.4s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-}
-@keyframes rise {
-  from {
-    opacity: 0;
-    transform: translateY(40px) scale(0.96);
-  }
 }
 
 /* ---------- framed art mockup ---------- */
@@ -550,16 +649,21 @@ h3 {
 .sketch--draw .ln {
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
-  animation: draw 2.6s cubic-bezier(0.45, 0.05, 0.3, 1) 0.6s forwards;
+  animation: draw 2.6s cubic-bezier(0.45, 0.05, 0.3, 1) calc(var(--draw-delay, 0s) + 0.6s) forwards;
 }
 .sketch--draw .ln:nth-child(3n) {
-  animation-delay: 1.2s;
+  animation-delay: calc(var(--draw-delay, 0s) + 1.2s);
 }
 .sketch--draw .ln:nth-child(3n + 1) {
-  animation-delay: 1.8s;
+  animation-delay: calc(var(--draw-delay, 0s) + 1.8s);
 }
 .sketch--draw g > :not(.ln) {
-  animation: shade 1.6s ease 2.8s both;
+  animation: shade 1.6s ease calc(var(--draw-delay, 0s) + 2.8s) both;
+}
+/* Drawings inside a reveal wait until they are on screen before sketching. */
+.reveal:not(.is-in) .sketch--draw *,
+.stagger:not(.is-in) .sketch--draw * {
+  animation-play-state: paused;
 }
 @keyframes draw {
   to {
@@ -1136,6 +1240,7 @@ h3 {
   align-items: center;
 }
 .about__piece {
+  --draw-delay: 0.6s;
   max-width: 400px;
   width: 100%;
   justify-self: center;
@@ -1512,7 +1617,8 @@ h3 {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
-  .reveal {
+  .reveal,
+  .stagger > * {
     opacity: 1;
     transform: none;
   }

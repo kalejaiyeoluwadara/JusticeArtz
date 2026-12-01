@@ -22,23 +22,28 @@ export default function Home() {
     <>
       {/* Hero */}
       <section className="hero">
-        <p className="eyebrow gradient-text">{site.brand}</p>
-        <h1 className="headline-hero hero__title">
-          Drawn in graphite.
-          <br />
-          Shot in light.
-        </h1>
-        <p className="subhead" style={{ margin: '0 auto' }}>
-          Pencil portraits and films by {site.name}.
-        </p>
-        <div className="ctas">
-          <Link to="/contact" className="btn">
-            Book a commission
-          </Link>
-          <MoreLink to="/art">See the drawings</MoreLink>
+        <div className="hero__copy enter">
+          <p className="eyebrow gradient-text">{site.brand}</p>
+          <h1 className="headline-hero hero__title">
+            <span className="line">
+              <span>Drawn in graphite.</span>
+            </span>
+            <span className="line" style={{ ['--l' as string]: 1 }}>
+              <span>Shot in light.</span>
+            </span>
+          </h1>
+          <p className="subhead" style={{ margin: '0 auto' }}>
+            Pencil portraits and films by {site.name}.
+          </p>
+          <div className="ctas">
+            <Link to="/contact" className="btn">
+              Book a commission
+            </Link>
+            <MoreLink to="/art">See the drawings</MoreLink>
+          </div>
         </div>
         <div className="hero__stage">
-          <Frame art={heroArt} finish="ebony" draw />
+          <Frame art={heroArt} finish="ebony" draw className="rise" />
         </div>
       </section>
 
@@ -57,7 +62,7 @@ export default function Home() {
                 <MoreLink to="/art">Explore the art</MoreLink>
               </div>
               <div className="tile__art">
-                <Frame art={artworks[1]} finish="oak" showLabel={false} />
+                <Frame art={artworks[1]} finish="oak" showLabel={false} draw />
               </div>
             </div>
             <div className="tile tile--glow reveal">
@@ -95,7 +100,7 @@ export default function Home() {
           <h2 className="headline">Selected drawings.</h2>
           <MoreLink to="/art">View all</MoreLink>
         </div>
-        <Gallery label="Selected drawings">
+        <Gallery label="Selected drawings" className="stagger stagger--x">
           {artworks.map((a, i) => (
             <div key={a.id} className="gallery__card">
               <Frame art={a} finish={finishFor(i)} />
@@ -123,9 +128,7 @@ export default function Home() {
           <div className="center section-head reveal">
             <h2 className="headline">Which portrait is right for you?</h2>
           </div>
-          <div className="reveal">
-            <Compare group={drawing} />
-          </div>
+          <Compare group={drawing} className="stagger" />
           <p className="center" style={{ marginTop: 56 }}>
             <MoreLink to="/services">Compare all services, including video</MoreLink>
           </p>

@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Chevron } from './Icons'
 
 /** Apple-style horizontal snap gallery with previous/next paddles. */
-export function Gallery({ children, label }: { children: ReactNode; label: string }) {
+export function Gallery({ children, label, className = '' }: { children: ReactNode; label: string; className?: string }) {
   const track = useRef<HTMLDivElement>(null)
   const [edge, setEdge] = useState({ start: true, end: false })
 
@@ -27,7 +27,7 @@ export function Gallery({ children, label }: { children: ReactNode; label: strin
 
   return (
     <div className="gallery">
-      <div className="gallery__track" ref={track} role="region" aria-label={label} tabIndex={0}>
+      <div className={`gallery__track ${className}`} ref={track} role="region" aria-label={label} tabIndex={0}>
         {children}
       </div>
       <div className="gallery__controls">

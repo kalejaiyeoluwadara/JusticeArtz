@@ -22,9 +22,9 @@ export default function About() {
       <section className="section">
         <div className="container--wide about">
           <div className="about__piece">
-            <Frame art={portrait} finish="gesso" showLabel={false} />
+            <Frame art={portrait} finish="gesso" showLabel={false} draw className="rise" />
           </div>
-          <div className="about__copy">
+          <div className="about__copy enter">
             <p className="eyebrow">About</p>
             <h1 className="headline" style={{ marginBottom: 28 }}>
               Patience, <span className="gradient-text">in two mediums.</span>
@@ -50,16 +50,16 @@ export default function About() {
       </section>
 
       <section className="section section--tight">
-        <dl className="container--wide facts">
-          <div className="fact reveal">
+        <dl className="container--wide facts stagger">
+          <div className="fact">
             <dt>Drawing</dt>
             <dd>Graphite, charcoal and pencil on paper</dd>
           </div>
-          <div className="fact reveal">
+          <div className="fact">
             <dt>Film</dt>
             <dd>Directing, camera, editing and colour</dd>
           </div>
-          <div className="fact reveal">
+          <div className="fact">
             <dt>Based in</dt>
             <dd>{site.location}</dd>
           </div>

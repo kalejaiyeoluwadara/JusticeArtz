@@ -37,9 +37,9 @@ function Visual({ s }: { s: Service }) {
 }
 
 /** Apple "Which one is right for you?" comparison row. */
-export function Compare({ group }: { group: ServiceGroup }) {
+export function Compare({ group, className = '' }: { group: ServiceGroup; className?: string }) {
   return (
-    <div className="compare">
+    <div className={`compare ${className}`}>
       {group.services.map((s) => (
         <article key={s.id} className="compare__col">
           <Visual s={s} />

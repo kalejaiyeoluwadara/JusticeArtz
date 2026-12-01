@@ -33,7 +33,7 @@ export default function Contact() {
   return (
     <section className="section">
       <div className="container--wide contact">
-      <div className="contact__intro">
+      <div className="contact__intro enter">
         <p className="eyebrow">Contact</p>
         <h1 className="headline" style={{ marginBottom: 20 }}>
           Let's make something.
@@ -68,7 +68,7 @@ export default function Contact() {
         </ul>
       </div>
 
-      <form className="form" onSubmit={onSubmit}>
+      <form className="form rise" onSubmit={onSubmit}>
         <div className="field">
           <label htmlFor="name">Your name</label>
           <input id="name" name="name" required autoComplete="name" />

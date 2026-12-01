@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import { site } from '../data/site'
 import { SocialIcon } from './Icons'
+import { useMotion } from '../motion/useMotion'
 
 const year = new Date().getFullYear()
 
@@ -13,37 +14,14 @@ const links = [
   { to: '/contact', label: 'Contact' },
 ]
 
-/** Fades `.reveal` elements in as they scroll into view. */
-function useReveal(key: string) {
-  useEffect(() => {
-    const els = document.querySelectorAll<HTMLElement>('.reveal:not(.is-in)')
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {
-      els.forEach((el) => el.classList.add('is-in'))
-      return
-    }
-    const io = new IntersectionObserver(
-      (entries) =>
-        entries.forEach((e) => {
-          if (e.isIntersecting) {
-            e.target.classList.add('is-in')
-            io.unobserve(e.target)
-          }
-        }),
-      { rootMargin: '0px 0px -40px 0px' },
-    )
-    els.forEach((el) => io.observe(el))
-    return () => io.disconnect()
-  }, [key])
-}
-
 export function Layout() {
   const [open, setOpen] = useState(false)
   const { pathname } = useLocation()
 
   useEffect(() => {
-    window.scrollTo({ top: 0 })
+    window.scrollTo({ top: 0, behavior: 'instant' })
   }, [pathname])
-  useReveal(pathname)
+  useMotion()
 
   return (
     <>
@@ -86,7 +64,9 @@ export function Layout() {
       </header>
 
       <main id="main">
-        <Outlet />
+        <div className="page" key={pathname}>
+          <Outlet />
+        </div>
       </main>
 
       <footer className="footer">

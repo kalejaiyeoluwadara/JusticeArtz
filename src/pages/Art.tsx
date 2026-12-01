@@ -15,7 +15,7 @@ export default function Art() {
 
   return (
     <>
-      <header className="page-head">
+      <header className="page-head enter">
         <p className="eyebrow">Art</p>
         <h1 className="headline-hero">Pencil on paper.</h1>
         <p className="subhead">Portraits, commissions and studies, drawn by hand in graphite.</p>
@@ -43,8 +43,8 @@ export default function Art() {
       </section>
 
       <section className="finale">
-        <h2 className="headline">Want one of your own?</h2>
-        <div className="ctas">
+        <h2 className="headline reveal">Want one of your own?</h2>
+        <div className="ctas reveal">
           <Link to="/contact?service=a3" className="btn">
             Commission a portrait
           </Link>

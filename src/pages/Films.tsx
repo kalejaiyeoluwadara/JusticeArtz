@@ -16,7 +16,7 @@ export default function Films() {
 
   return (
     <>
-      <header className="page-head">
+      <header className="page-head enter">
         <p className="eyebrow">Films</p>
         <h1 className="headline-hero">Stories, in motion.</h1>
         <p className="subhead">Weddings, music videos, documentaries and brand films, shot and edited by Tosin.</p>
@@ -24,7 +24,9 @@ export default function Films() {
 
       <section className="section section--tight" style={{ paddingTop: 0 }}>
         <div className="container--wide">
-          <VideoFrame film={featured} size="feature" onPlay={setPlaying} />
+          <div className="rise" style={{ ['--rise-delay' as string]: '0.45s' }}>
+            <VideoFrame film={featured} size="feature" onPlay={setPlaying} />
+          </div>
         </div>
       </section>
 
