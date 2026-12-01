@@ -1,20 +1,8 @@
 import { Link } from 'react-router-dom'
 import { site } from '../data/site'
-import { Frame } from '../components/Frame'
 import { MoreLink } from '../components/Compare'
-import type { Artwork } from '../data/artworks'
-
-// TODO: replace with a real photo of Tosin (set `image`).
-const portrait: Artwork = {
-  id: 'artist',
-  title: site.name,
-  category: 'Portraits',
-  medium: 'Self-portrait',
-  size: '',
-  year: 0,
-  sketch: 'portrait',
-  orientation: 'portrait',
-}
+import { processPhoto } from '../data/artworks'
+import { artSrc } from '../components/media'
 
 export default function About() {
   return (
@@ -22,7 +10,18 @@ export default function About() {
       <section className="section">
         <div className="container--wide about">
           <div className="about__piece">
-            <Frame art={portrait} finish="gesso" showLabel={false} draw className="rise" />
+            <figure className="process-photo rise">
+              <img
+                src={artSrc(processPhoto.image, 800)}
+                srcSet={`${artSrc(processPhoto.image, 800)} 800w, ${artSrc(processPhoto.image)} 1600w`}
+                sizes="(max-width: 834px) 90vw, 400px"
+                width={800}
+                height={Math.round(800 / processPhoto.ratio)}
+                alt={processPhoto.alt}
+                fetchPriority="high"
+              />
+              <figcaption className="caption">At work on a commission.</figcaption>
+            </figure>
           </div>
           <div className="about__copy enter">
             <p className="eyebrow">About</p>
@@ -35,7 +34,7 @@ export default function About() {
               filmmaking.
             </p>
             <p>
-              His drawings start with a photo and end hours later as graphite on paper, layered until skin, fabric and
+              His drawings start with a photo and end hours later as charcoal and graphite on paper, layered until skin, fabric and
               light look real enough to touch. His films bring the same patience to framing, light and the small moments
               most people miss.
             </p>

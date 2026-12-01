@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import type { Artwork, SketchVariant } from '../data/artworks'
+import { artById } from '../data/artworks'
 import type { Film } from '../data/films'
 import type { Service, ServiceGroup } from '../data/services'
 import { Frame } from './Frame'
@@ -7,21 +7,22 @@ import { Chevron } from './Icons'
 
 const naira = new Intl.NumberFormat('en-NG', { style: 'currency', currency: 'NGN', maximumFractionDigits: 0 })
 
-// Frames are drawn at their true relative paper size (A4 : A3 : A2 ≈ 1 : 1.41 : 2 by width, compressed to fit).
-const paper: Record<string, { w: number; sketch: SketchVariant }> = {
-  a4: { w: 84, sketch: 'profile' },
-  a3: { w: 112, sketch: 'portrait' },
-  a2: { w: 140, sketch: 'figure' },
+// Real pieces shown at their relative paper size (A4 < A3 < A2, compressed to fit).
+const paper: Record<string, { w: number; art: string }> = {
+  a4: { w: 84, art: 'the-graduate' },
+  a3: { w: 112, art: 'mama' },
+  a2: { w: 172, art: 'the-family' },
 }
 const filmTone: Record<string, Film['tone']> = { event: 'rose', music: 'steel', brand: 'amber' }
 
 function Visual({ s }: { s: Service }) {
   const p = paper[s.id]
   if (p) {
-    const art: Artwork = { id: s.id, title: s.name, category: 'Commissions', medium: '', size: '', year: 0, sketch: p.sketch, orientation: 'portrait' }
+    const art = artById(p.art)
+    if (!art) return null
     return (
       <div className="compare__visual" style={{ ['--w' as string]: `${p.w}px` }}>
-        <Frame art={art} showLabel={false} />
+        <Frame art={art} showLabel={false} sizes="200px" />
       </div>
     )
   }

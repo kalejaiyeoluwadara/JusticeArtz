@@ -1,8 +1,14 @@
-// Artwork catalogue. While real scans are pending, `image` is left empty and a
-// generated pencil-sketch placeholder (see <Sketch />) is shown in the frame.
-// To add a real piece: drop the file in /public/art and set image: '/art/file.jpg'.
+// Artwork catalogue.
+//
+// Images live in /public/art as `<image>.webp` (1600px) and `<image>-800.webp`.
+// They are produced from the phone photos in /assets/originals by
+// `python3 -I scripts/process-art.py` (straighten, crop, even out lighting, tone).
+// `ratio` is width / height of the processed image (printed by the script).
+//
+// Titles are working titles; size and year are optional and shown when known.
+// Without an `image`, a generated pencil-sketch placeholder (<Sketch />) is used.
 
-export type ArtCategory = 'Portraits' | 'Commissions' | 'Studies'
+export type ArtCategory = 'Portraits' | 'Children' | 'Family' | 'In progress'
 export type SketchVariant = 'profile' | 'portrait' | 'hands' | 'vessels' | 'eye' | 'figure'
 
 export interface Artwork {
@@ -10,24 +16,48 @@ export interface Artwork {
   title: string
   category: ArtCategory
   medium: string
-  size: string
-  year: number
+  size?: string
+  year?: number
   image?: string
-  sketch: SketchVariant
+  ratio?: number
+  sketch?: SketchVariant
   orientation: 'portrait' | 'landscape' | 'square'
   note?: string
 }
 
-export const artCategories: ArtCategory[] = ['Portraits', 'Commissions', 'Studies']
+export const artCategories: ArtCategory[] = ['Portraits', 'Children', 'Family', 'In progress']
+
+const CG = 'Charcoal & graphite on paper'
+
+const piece = (id: string, title: string, category: ArtCategory, ratio: number, extra: Partial<Artwork> = {}): Artwork => ({
+  id,
+  title,
+  category,
+  medium: CG,
+  image: id,
+  ratio,
+  orientation: ratio > 1.05 ? 'landscape' : ratio < 0.95 ? 'portrait' : 'square',
+  ...extra,
+})
 
 export const artworks: Artwork[] = [
-  { id: 'quiet-strength', title: 'Quiet Strength', category: 'Portraits', medium: 'Graphite on paper', size: '42 × 59.4 cm', year: 2025, sketch: 'profile', orientation: 'portrait', note: 'Placeholder — artwork coming soon.' },
-  { id: 'mother', title: 'Mother', category: 'Commissions', medium: 'Graphite & charcoal', size: '29.7 × 42 cm', year: 2025, sketch: 'portrait', orientation: 'portrait' },
-  { id: 'work-hands', title: 'Working Hands', category: 'Studies', medium: 'Graphite on paper', size: '42 × 29.7 cm', year: 2024, sketch: 'hands', orientation: 'landscape' },
-  { id: 'clay-pots', title: 'Clay & Light', category: 'Studies', medium: 'Pencil on toned paper', size: '30 × 30 cm', year: 2024, sketch: 'vessels', orientation: 'square' },
-  { id: 'witness', title: 'Witness', category: 'Portraits', medium: 'Graphite on paper', size: '21 × 29.7 cm', year: 2024, sketch: 'eye', orientation: 'landscape' },
-  { id: 'the-groom', title: 'The Groom', category: 'Commissions', medium: 'Graphite on paper', size: '42 × 59.4 cm', year: 2025, sketch: 'figure', orientation: 'portrait' },
-  { id: 'elder', title: 'Elder', category: 'Portraits', medium: 'Graphite on paper', size: '29.7 × 42 cm', year: 2023, sketch: 'portrait', orientation: 'portrait' },
-  { id: 'gesture-03', title: 'Gesture Study', category: 'Studies', medium: 'Pencil on paper', size: '21 × 29.7 cm', year: 2023, sketch: 'figure', orientation: 'portrait' },
-  { id: 'gaze', title: 'Gaze', category: 'Commissions', medium: 'Graphite on paper', size: '42 × 29.7 cm', year: 2025, sketch: 'eye', orientation: 'landscape' },
+  piece('pizzle', 'Pizzle', 'Portraits', 0.842),
+  piece('the-graduate', 'The Graduate', 'Portraits', 0.791),
+  piece('afro-puff', 'Afro Puff', 'Children', 0.784),
+  piece('the-family', 'The Family', 'Family', 1.103),
+  piece('mama', 'Mama', 'Portraits', 0.904),
+  piece('little-one', 'Little One', 'Children', 0.776),
+  piece('grace', 'Grace', 'Portraits', 0.834),
+  piece('braids', 'Braids', 'Portraits', 0.714),
+  piece('joy', 'Joy', 'Children', 0.593),
+  piece('the-guitarist', 'The Guitarist', 'Portraits', 0.794),
+  piece('golden-hour', 'Golden Hour', 'Portraits', 0.738, { medium: 'Charcoal on toned paper' }),
+  piece('smile', 'Smile', 'Portraits', 0.801),
+  piece('gele', 'Gele', 'In progress', 0.894, { note: 'Work in progress: the face is finished, the clothing is still being drawn.' }),
+  piece('study-in-progress', 'Study in Progress', 'In progress', 0.726, { note: 'Work in progress, photographed mid-session.' }),
 ]
+
+export const artById = (id: string) => artworks.find((a) => a.id === id)
+
+/** Photo of Tosin at work, used on the About page. */
+export const processPhoto = { image: 'process', ratio: 0.654, alt: 'Tosin drawing a portrait with a mechanical pencil' }

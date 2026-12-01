@@ -22,7 +22,7 @@ export const serviceGroups: ServiceGroup[] = [
   {
     id: 'drawing',
     title: 'Pencil commissions',
-    intro: 'Hand-drawn portraits from your photos, finished in graphite on archival paper.',
+    intro: 'Hand-drawn portraits from your photos, finished in charcoal and graphite on archival paper.',
     services: [
       { id: 'a4', name: 'Single portrait — A4', summary: 'One subject, head and shoulders.', price: null, includes: ['1 subject', 'Progress photo for approval', 'Digital scan'], turnaround: '1–2 weeks' },
       { id: 'a3', name: 'Detailed portrait — A3', summary: 'One or two subjects with fuller detail.', price: null, includes: ['Up to 2 subjects', 'Sketch approval stage', 'High-res scan'], turnaround: '2–3 weeks' },

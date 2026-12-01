@@ -21,7 +21,7 @@ export default function Art() {
       <header className="page-head enter">
         <p className="eyebrow">Art</p>
         <h1 className="headline-hero">Pencil on paper.</h1>
-        <p className="subhead">Portraits, commissions and studies, drawn by hand in graphite.</p>
+        <p className="subhead">Portraits, children and families, drawn by hand in charcoal and graphite.</p>
       </header>
 
       <section className="section section--tight light">
@@ -33,7 +33,7 @@ export default function Art() {
             <AnimatePresence mode="popLayout">
               {list.map((a, i) => (
                 <motion.div key={a.id} className="art-card" {...gridItem(i)}>
-                  <Frame art={a} finish={finishFor(artworks.indexOf(a))} onOpen={setOpen} />
+                  <Frame art={a} finish={finishFor(artworks.indexOf(a))} onOpen={setOpen} sizes="(max-width: 734px) 80vw, 300px" />
                 </motion.div>
               ))}
             </AnimatePresence>
@@ -54,17 +54,25 @@ export default function Art() {
       <Modal open={!!open} onClose={() => setOpen(null)} label={open?.title ?? 'Artwork'}>
         {open && (
           <div className="viewer">
-            <Frame art={open} finish={finishFor(artworks.indexOf(open))} showLabel={false} className="viewer__frame" />
+            <Frame art={open} finish={finishFor(artworks.indexOf(open))} showLabel={false} className="viewer__frame" priority sizes="(max-width: 734px) 80vw, 520px" />
             <div>
               <p className="eyebrow">{open.category}</p>
               <h2 className="headline-sm">{open.title}</h2>
               <dl className="specs">
                 <dt>Medium</dt>
                 <dd>{open.medium}</dd>
-                <dt>Size</dt>
-                <dd>{open.size}</dd>
-                <dt>Year</dt>
-                <dd>{open.year}</dd>
+                {open.size && (
+                  <>
+                    <dt>Size</dt>
+                    <dd>{open.size}</dd>
+                  </>
+                )}
+                {open.year && (
+                  <>
+                    <dt>Year</dt>
+                    <dd>{open.year}</dd>
+                  </>
+                )}
               </dl>
               {open.note && <p className="muted">{open.note}</p>}
             </div>

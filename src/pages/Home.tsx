@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react'
 import { motion } from 'motion/react'
 import { Link } from 'react-router-dom'
-import { artworks } from '../data/artworks'
+import { artById, artworks } from '../data/artworks'
 import { films, type Film } from '../data/films'
 import { serviceGroups } from '../data/services'
 import { site } from '../data/site'
@@ -17,7 +17,9 @@ import { useHeroScroll } from '../motion/hooks'
 
 export default function Home() {
   const [playing, setPlaying] = useState<Film | null>(null)
-  const heroArt = artworks[0]
+  const heroArt = artById('pizzle')!
+  const tileArt = artById('the-graduate')!
+  const selected = artworks.filter((a) => a.category !== 'In progress')
   const featured = films.find((f) => f.featured) ?? films[0]
   const secondFilm = films.find((f) => f !== featured) ?? featured
   const drawing = serviceGroups.find((g) => g.id === 'drawing')!
@@ -50,7 +52,7 @@ export default function Home() {
           </div>
         </motion.div>
         <motion.div className="hero__stage" style={heroMotion.stage}>
-          <Frame art={heroArt} finish="ebony" draw className="rise" />
+          <Frame art={heroArt} finish="ebony" className="rise" priority sizes="(max-width: 734px) 90vw, 500px" />
         </motion.div>
       </section>
 
@@ -64,12 +66,12 @@ export default function Home() {
                 <p className="tile__kicker">Pencil portraits</p>
                 <h3 className="tile__title">Every hair. Every crease. By hand.</h3>
                 <p className="tile__text">
-                  Built up in layers of graphite, from a light sketch to deep, photographic shadows.
+                  Built up in layers of charcoal and graphite, from a light sketch to deep, photographic shadows.
                 </p>
                 <MoreLink to="/art">Explore the art</MoreLink>
               </div>
               <div className="tile__art">
-                <Frame art={artworks[1]} finish="oak" showLabel={false} draw />
+                <Frame art={tileArt} finish="oak" showLabel={false} sizes="260px" />
               </div>
             </div>
             <div className="tile tile--glow reveal">
@@ -108,9 +110,9 @@ export default function Home() {
           <MoreLink to="/art">View all</MoreLink>
         </div>
         <Gallery label="Selected drawings" className="stagger stagger--x">
-          {artworks.map((a, i) => (
+          {selected.map((a, i) => (
             <div key={a.id} className="gallery__card">
-              <Frame art={a} finish={finishFor(i)} />
+              <Frame art={a} finish={finishFor(i)} sizes="320px" />
             </div>
           ))}
         </Gallery>
