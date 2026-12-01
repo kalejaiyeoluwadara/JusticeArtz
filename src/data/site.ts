@@ -2,7 +2,7 @@
 
 export const site = {
   name: 'Oyegunle Tosin',
-  brand: 'Justice Media',
+  brand: 'Justice',
   tagline: 'Drawn in charcoal and graphite pencils. Shot in light.',
   location: 'Nigeria', // TODO: confirm city
   email: 'hello@justicemedia.example', // TODO: real email
@@ -10,7 +10,7 @@ export const site = {
   whatsapp: '', // TODO: e.g. "2348000000000" — enables the WhatsApp button
   socials: [
     { label: 'Instagram', handle: '@justicemedia_', href: 'https://www.instagram.com/justicemedia_/' },
-    { label: 'YouTube', handle: 'Justice Media', href: '#' }, // TODO: channel URL
-    { label: 'Facebook', handle: 'Justice Media', href: '#' }, // TODO: page URL
+    { label: 'YouTube', handle: 'Justice', href: '#' }, // TODO: channel URL
+    { label: 'Facebook', handle: 'Justice', href: '#' }, // TODO: page URL
   ],
 } as const

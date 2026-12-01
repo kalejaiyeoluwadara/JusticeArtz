@@ -1,4 +1,4 @@
-# Justice Media — Oyegunle Tosin
+# Justice — Oyegunle Tosin
 
 Portfolio site for Tosin's pencil drawings and films. React + Vite + TypeScript, React Router.
 
