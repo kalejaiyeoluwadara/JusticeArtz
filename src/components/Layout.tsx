@@ -29,7 +29,7 @@ function useReveal(key: string) {
             io.unobserve(e.target)
           }
         }),
-      { rootMargin: '0px 0px -12% 0px' },
+      { rootMargin: '0px 0px -40px 0px' },
     )
     els.forEach((el) => io.observe(el))
     return () => io.disconnect()
