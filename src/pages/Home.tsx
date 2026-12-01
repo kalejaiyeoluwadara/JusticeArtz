@@ -96,7 +96,7 @@ export default function Home() {
 
       {/* Drawings gallery */}
       <section className="section light" style={{ paddingLeft: 0, paddingRight: 0 }}>
-        <div className="container--wide section-head section-head--row reveal" style={{ padding: '0 var(--gutter)' }}>
+        <div className="container--wide section-head section-head--row reveal" style={{ boxSizing: 'content-box', padding: '0 var(--gutter)' }}>
           <h2 className="headline">Selected drawings.</h2>
           <MoreLink to="/art">View all</MoreLink>
         </div>
