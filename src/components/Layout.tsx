@@ -23,6 +23,19 @@ export function Layout() {
   }, [pathname])
   useMotion()
 
+  // Lock page scroll and close on Escape while the mobile menu is open.
+  useEffect(() => {
+    if (!open) return
+    const prev = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false)
+    window.addEventListener('keydown', onKey)
+    return () => {
+      document.body.style.overflow = prev
+      window.removeEventListener('keydown', onKey)
+    }
+  }, [open])
+
   return (
     <>
       <a className="skip" href="#main">

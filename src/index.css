@@ -263,10 +263,20 @@ h3 {
   top: 0;
   z-index: 50;
   height: var(--nav-h);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  transition: border-color 0.3s;
+}
+/* The blur lives on a pseudo-element: backdrop-filter on .nav itself would make
+   it the containing block for the fixed mobile menu, collapsing it to 52px. */
+.nav::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
   background: rgba(22, 22, 23, 0.8);
   backdrop-filter: saturate(180%) blur(20px);
   -webkit-backdrop-filter: saturate(180%) blur(20px);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  transition: background 0.3s;
 }
 .nav__inner {
   max-width: calc(var(--max-wide) + 2 * var(--gutter));
@@ -368,9 +378,12 @@ h3 {
     flex-direction: column;
     align-items: stretch;
     gap: 0;
-    padding: 20px 44px;
-    background: rgba(0, 0, 0, 0.96);
-    backdrop-filter: blur(20px);
+    padding: 24px var(--gutter) calc(32px + env(safe-area-inset-bottom));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: rgba(10, 10, 11, 0.97);
+    backdrop-filter: saturate(180%) blur(30px);
+    -webkit-backdrop-filter: saturate(180%) blur(30px);
     visibility: hidden;
     opacity: 0;
     transition: opacity 0.3s, visibility 0.3s;
@@ -379,11 +392,22 @@ h3 {
     visibility: visible;
     opacity: 1;
   }
+  .nav:has(.nav__links.is-open) {
+    border-bottom-color: transparent;
+  }
+  .nav:has(.nav__links.is-open)::before {
+    background: rgba(10, 10, 11, 0.97);
+  }
   .nav__link {
     font-size: 28px;
     font-weight: 600;
-    padding: 8px 0;
+    letter-spacing: -0.015em;
+    padding: 14px 0;
     color: #e8e8ed;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .nav__link.active {
+    color: #fff;
   }
   .nav__links .btn {
     margin-top: 24px;
