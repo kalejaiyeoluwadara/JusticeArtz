@@ -6,7 +6,7 @@ import { films, type Film } from '../data/films'
 import { serviceGroups } from '../data/services'
 import { site } from '../data/site'
 import { Frame } from '../components/Frame'
-import { finishFor } from '../components/media'
+import { finishFor, isPlayable } from '../components/media'
 import { FilmPlayer, VideoFrame } from '../components/VideoFrame'
 import { Modal } from '../components/Modal'
 import { Gallery } from '../components/Gallery'
@@ -21,7 +21,9 @@ export default function Home() {
   const tileArt = artById('the-graduate')!
   const selected = artworks.filter((a) => a.category !== 'In progress')
   const featured = films.find((f) => f.featured) ?? films[0]
-  const secondFilm = films.find((f) => f !== featured) ?? featured
+  const others = films.filter((f) => f !== featured)
+  // "Latest film" tile: prefer a film that can actually play.
+  const secondFilm = others.find(isPlayable) ?? others[0] ?? featured
   const drawing = serviceGroups.find((g) => g.id === 'drawing')!
   const hero = useRef<HTMLElement>(null)
   const heroMotion = useHeroScroll(hero)
