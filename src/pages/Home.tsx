@@ -1,4 +1,5 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
+import { motion } from 'motion/react'
 import { Link } from 'react-router-dom'
 import { artworks } from '../data/artworks'
 import { films, type Film } from '../data/films'
@@ -10,6 +11,8 @@ import { FilmPlayer, VideoFrame } from '../components/VideoFrame'
 import { Modal } from '../components/Modal'
 import { Gallery } from '../components/Gallery'
 import { Compare, MoreLink } from '../components/Compare'
+import { ScrollWords, ScrollZoom } from '../motion/scroll'
+import { useHeroScroll } from '../motion/hooks'
 
 export default function Home() {
   const [playing, setPlaying] = useState<Film | null>(null)
@@ -17,12 +20,14 @@ export default function Home() {
   const featured = films.find((f) => f.featured) ?? films[0]
   const secondFilm = films.find((f) => f !== featured) ?? featured
   const drawing = serviceGroups.find((g) => g.id === 'drawing')!
+  const hero = useRef<HTMLElement>(null)
+  const heroMotion = useHeroScroll(hero)
 
   return (
     <>
       {/* Hero */}
-      <section className="hero">
-        <div className="hero__copy enter">
+      <section className="hero" ref={hero}>
+        <motion.div className="hero__copy enter" style={heroMotion.copy}>
           <p className="eyebrow gradient-text">{site.brand}</p>
           <h1 className="headline-hero hero__title">
             <span className="line">
@@ -41,10 +46,10 @@ export default function Home() {
             </Link>
             <MoreLink to="/art">See the drawings</MoreLink>
           </div>
-        </div>
-        <div className="hero__stage">
+        </motion.div>
+        <motion.div className="hero__stage" style={heroMotion.stage}>
           <Frame art={heroArt} finish="ebony" draw className="rise" />
-        </div>
+        </motion.div>
       </section>
 
       {/* Highlights */}
@@ -116,9 +121,9 @@ export default function Home() {
             <p className="eyebrow">Showreel</p>
             <h2 className="headline">Stories, in motion.</h2>
           </div>
-          <div className="reveal">
+          <ScrollZoom>
             <VideoFrame film={featured} size="feature" onPlay={setPlaying} />
-          </div>
+          </ScrollZoom>
         </div>
       </section>
 
@@ -137,9 +142,7 @@ export default function Home() {
 
       {/* Finale */}
       <section className="finale">
-        <h2 className="headline reveal">
-          Your story, <span className="gradient-text">in graphite or on film.</span>
-        </h2>
+        <ScrollWords className="headline" parts={['Your story,', { text: 'in graphite or on film.', className: 'gradient-text' }]} />
         <div className="ctas reveal">
           <Link to="/contact" className="btn">
             Start a booking
