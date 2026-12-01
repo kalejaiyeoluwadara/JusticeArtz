@@ -19,7 +19,7 @@ export default function Art() {
   return (
     <>
       <header className="page-head enter">
-        <p className="eyebrow">Art</p>
+        <img className="page-logo" src="/brand/justice-art.webp" alt="Justice Art" width={575} height={320} />
         <h1 className="headline-hero">Pencil on paper.</h1>
         <p className="subhead">Portraits, children and families, drawn by hand in charcoal and graphite.</p>
       </header>

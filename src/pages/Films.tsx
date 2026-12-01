@@ -20,7 +20,7 @@ export default function Films() {
   return (
     <>
       <header className="page-head enter">
-        <p className="eyebrow">Films</p>
+        <img className="page-logo" src="/brand/justice-media.webp" alt="Justice Media" width={547} height={320} />
         <h1 className="headline-hero">Stories, in motion.</h1>
         <p className="subhead">Weddings, music videos, documentaries and brand films, shot and edited by Tosin.</p>
       </header>
