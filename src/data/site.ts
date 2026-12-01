@@ -11,7 +11,7 @@ export const site = {
   socials: [
     { label: 'Instagram', handle: '@justicemedia_', href: 'https://www.instagram.com/justicemedia_/' },
     { label: 'TikTok', handle: '@oyegunletosin', href: 'https://www.tiktok.com/@oyegunletosin' },
-    { label: 'YouTube', handle: 'Justice', href: '#' }, // TODO: channel URL
+    { label: 'YouTube', handle: '@Oyegunle_tosin', href: 'https://www.youtube.com/@Oyegunle_tosin' },
     { label: 'Facebook', handle: 'Justice', href: '#' }, // TODO: page URL
   ],
 } as const
