@@ -190,10 +190,20 @@ h3 {
   font-weight: 400;
   text-decoration: none;
   cursor: pointer;
-  transition: background 0.2s;
+  transition:
+    background var(--dur-fast),
+    color var(--dur-fast),
+    transform var(--dur-base) var(--spring);
 }
 .btn:hover {
   background: #0077ed;
+}
+.btn:active,
+.paddle:active:not(:disabled),
+.segment:active,
+.modal__close:active {
+  transform: scale(0.95);
+  transition-duration: 0.1s;
 }
 .btn--outline {
   background: transparent;
@@ -224,6 +234,12 @@ h3 {
 }
 .link:hover {
   text-decoration: underline;
+}
+.link svg {
+  transition: transform var(--dur-base) var(--spring);
+}
+.link:hover svg {
+  transform: translateX(3px);
 }
 .link--lg {
   font-size: clamp(17px, 1.6vw, 21px);
@@ -717,6 +733,20 @@ h3 {
 .tile--wide {
   grid-column: span 2;
 }
+/* Cursor spotlight (coordinates from the motion engine). */
+.tile::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(520px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.07), transparent 45%);
+  opacity: 0;
+  transition: opacity 0.5s var(--ease-soft);
+  pointer-events: none;
+}
+.tile:hover::before {
+  opacity: 1;
+}
 .tile__kicker {
   font-size: 17px;
   font-weight: 600;
@@ -826,6 +856,18 @@ h3 {
 .gallery__card .framed {
   margin-top: auto;
 }
+.gallery__card .frame {
+  transition:
+    transform 0.6s var(--ease-out),
+    box-shadow 0.6s var(--ease-out);
+}
+.gallery__card:hover .frame {
+  transform: translateY(-6px);
+  box-shadow:
+    0 40px 60px -24px rgba(0, 0, 0, 0.4),
+    0 10px 20px -10px rgba(0, 0, 0, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
 .gallery__card .frame--landscape,
 .gallery__card .frame--square {
   margin-bottom: 40px;
@@ -852,7 +894,10 @@ h3 {
   background: rgba(210, 210, 215, 0.64);
   color: rgba(0, 0, 0, 0.56);
   cursor: pointer;
-  transition: background 0.2s, opacity 0.2s;
+  transition:
+    background var(--dur-fast),
+    opacity var(--dur-fast),
+    transform var(--dur-base) var(--spring);
 }
 .paddle:hover {
   background: rgba(223, 223, 227, 0.9);
@@ -952,10 +997,13 @@ h3 {
   color: #fff;
   font-size: 14px;
   font-weight: 600;
-  transition: background 0.25s, transform 0.25s;
+  transition:
+    background 0.25s,
+    scale var(--dur-base) var(--spring);
 }
 .reel__screen:hover .reel__play {
   background: rgba(255, 255, 255, 0.3);
+  scale: 1.06;
 }
 .reel--feature .reel__play {
   left: 50%;
@@ -1018,7 +1066,9 @@ h3 {
   font-size: 14px;
   cursor: pointer;
   color: var(--grey);
-  transition: background 0.25s, color 0.25s;
+  transition:
+    color 0.25s,
+    transform var(--dur-base) var(--spring);
 }
 .light .segment {
   color: var(--grey-light);
@@ -1239,6 +1289,22 @@ h3 {
 .faq details p {
   color: var(--grey-light);
   padding-bottom: 14px;
+}
+/* Smooth expand where the browser can animate to height: auto. */
+@supports selector(::details-content) {
+  .faq {
+    interpolate-size: allow-keywords;
+  }
+  .faq details::details-content {
+    block-size: 0;
+    overflow: hidden;
+    transition:
+      block-size 0.45s var(--ease-out),
+      content-visibility 0.45s allow-discrete;
+  }
+  .faq details[open]::details-content {
+    block-size: auto;
+  }
 }
 
 /* ---------- page head ---------- */

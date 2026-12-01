@@ -9,6 +9,7 @@ export const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-mo
  * - `.reveal`  fades up once when it enters the viewport. Elements that enter in
  *   the same frame are staggered automatically, in reading order.
  * - `.stagger` reveals its direct children in sequence once the group enters.
+ * - `.tile` gets --mx/--my pointer coordinates for its hover spotlight.
  */
 export function useMotion() {
   useEffect(() => {
@@ -54,7 +55,18 @@ export function useMotion() {
     mo.observe(document.body, { childList: true, subtree: true })
     scan()
 
+    const onPointer = (e: PointerEvent) => {
+      const tile = (e.target as Element | null)?.closest?.<HTMLElement>('.tile')
+      if (!tile) return
+      const r = tile.getBoundingClientRect()
+      tile.style.setProperty('--mx', `${e.clientX - r.left}px`)
+      tile.style.setProperty('--my', `${e.clientY - r.top}px`)
+    }
+    const hover = window.matchMedia('(hover: hover) and (pointer: fine)').matches
+    if (hover && !reduce) document.addEventListener('pointermove', onPointer, { passive: true })
+
     return () => {
+      document.removeEventListener('pointermove', onPointer)
       cancelAnimationFrame(queued)
       mo.disconnect()
       reveal.disconnect()
