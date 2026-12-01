@@ -1,10 +1,13 @@
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
+import { AnimatePresence, motion } from 'motion/react'
 import { artCategories, artworks, type ArtCategory, type Artwork } from '../data/artworks'
 import { Frame } from '../components/Frame'
 import { finishFor } from '../components/media'
 import { Modal } from '../components/Modal'
 import { MoreLink } from '../components/Compare'
+import { Segmented } from '../components/Segmented'
+import { gridItem } from '../motion/presets'
 
 type Filter = 'All' | ArtCategory
 
@@ -24,20 +27,16 @@ export default function Art() {
       <section className="section section--tight light">
         <div className="container--wide">
           <div className="segmented-wrap">
-            <div className="segmented" role="group" aria-label="Filter drawings">
-              {(['All', ...artCategories] as Filter[]).map((c) => (
-                <button key={c} type="button" className="segment" aria-pressed={filter === c} onClick={() => setFilter(c)}>
-                  {c}
-                </button>
-              ))}
-            </div>
+            <Segmented options={['All', ...artCategories] as Filter[]} value={filter} onChange={setFilter} label="Filter drawings" />
           </div>
           <div className="art-grid">
-            {list.map((a) => (
-              <div key={a.id} className="art-card">
-                <Frame art={a} finish={finishFor(artworks.indexOf(a))} onOpen={setOpen} />
-              </div>
-            ))}
+            <AnimatePresence mode="popLayout">
+              {list.map((a, i) => (
+                <motion.div key={a.id} className="art-card" {...gridItem(i)}>
+                  <Frame art={a} finish={finishFor(artworks.indexOf(a))} onOpen={setOpen} />
+                </motion.div>
+              ))}
+            </AnimatePresence>
           </div>
         </div>
       </section>

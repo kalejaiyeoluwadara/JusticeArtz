@@ -1,7 +1,10 @@
 import { useMemo, useState } from 'react'
+import { AnimatePresence, motion } from 'motion/react'
 import { films, filmTypes, type Film, type FilmType } from '../data/films'
 import { FilmPlayer, VideoFrame } from '../components/VideoFrame'
 import { Modal } from '../components/Modal'
+import { Segmented } from '../components/Segmented'
+import { gridItem } from '../motion/presets'
 
 type Filter = 'All' | FilmType
 
@@ -36,23 +39,18 @@ export default function Films() {
             All films
           </h2>
           <div className="segmented-wrap">
-            <div className="segmented" role="group" aria-label="Filter films">
-              {(['All', ...filmTypes] as Filter[]).map((c) => (
-                <button key={c} type="button" className="segment" aria-pressed={filter === c} onClick={() => setFilter(c)}>
-                  {c}
-                </button>
-              ))}
-            </div>
+            <Segmented options={['All', ...filmTypes] as Filter[]} value={filter} onChange={setFilter} label="Filter films" />
           </div>
-          {rest.length ? (
-            <div className="reel-grid">
-              {rest.map((f) => (
-                <VideoFrame key={f.id} film={f} onPlay={setPlaying} />
+          <div className="reel-grid">
+            <AnimatePresence mode="popLayout">
+              {rest.map((f, i) => (
+                <motion.div key={f.id} {...gridItem(i)}>
+                  <VideoFrame film={f} onPlay={setPlaying} />
+                </motion.div>
               ))}
-            </div>
-          ) : (
-            <p className="center muted">No {filter.toLowerCase()} films yet. Choose another category.</p>
-          )}
+            </AnimatePresence>
+          </div>
+          {!rest.length && <p className="center muted">No {filter.toLowerCase()} films yet. Choose another category.</p>}
         </div>
       </section>
 

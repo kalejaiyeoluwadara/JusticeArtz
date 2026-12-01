@@ -1010,6 +1010,7 @@ h3 {
   margin-bottom: clamp(40px, 5vw, 64px);
 }
 .segment {
+  position: relative;
   padding: 8px 18px;
   border-radius: 980px;
   border: 0;
@@ -1023,13 +1024,20 @@ h3 {
   color: var(--grey-light);
 }
 .segment[aria-pressed='true'] {
-  background: var(--text);
   color: var(--ink);
 }
-.light .segment[aria-pressed='true'] {
+.segment__thumb {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--text);
+}
+.light .segment__thumb {
   background: var(--white);
-  color: var(--ink);
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+}
+.segment__label {
+  position: relative;
 }
 
 /* ---------- art grid ---------- */
@@ -1489,12 +1497,43 @@ h3 {
   backdrop-filter: blur(20px);
 }
 .modal[open] {
-  animation: modal-in 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+  animation: modal-in 0.55s var(--spring);
+}
+.modal[open]::backdrop {
+  animation: fade-in 0.4s var(--ease-soft);
+}
+.modal.is-closing {
+  animation: modal-out 0.24s cubic-bezier(0.4, 0, 1, 1) forwards;
+}
+.modal.is-closing::backdrop {
+  animation: fade-out 0.3s var(--ease-soft) forwards;
+}
+.modal[open] .viewer > * {
+  animation: enter-up 0.9s var(--ease-out) both;
+}
+.modal[open] .viewer > :nth-child(2) {
+  animation-delay: 0.12s;
 }
 @keyframes modal-in {
   from {
     opacity: 0;
-    transform: scale(0.96);
+    transform: scale(0.94) translateY(16px);
+  }
+}
+@keyframes modal-out {
+  to {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes fade-out {
+  to {
+    opacity: 0;
   }
 }
 .modal__close {
