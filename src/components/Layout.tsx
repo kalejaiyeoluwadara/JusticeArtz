@@ -45,8 +45,6 @@ export function Layout() {
         <div className="nav__inner">
           <Link to="/" className="brand" aria-label={`${site.brand} home`}>
             <img className="brand__logo" src="/brand/justice-art.webp" alt="" width={575} height={320} />
-            <span className="brand__rule" aria-hidden="true" />
-            <img className="brand__logo" src="/brand/justice-media.webp" alt="" width={547} height={320} />
           </Link>
           <button
             type="button"
