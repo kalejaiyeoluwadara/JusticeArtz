@@ -3,7 +3,7 @@
 export const site = {
   name: 'Oyegunle Tosin',
   brand: 'Justice',
-  tagline: 'Drawn in charcoal and graphite pencils. Shot in light.',
+  tagline: 'Drawn by hand in charcoal and graphite.',
   location: 'Nigeria', // TODO: confirm city
   email: 'oyegunletosin14@gmail.com',
   phone: '+234 9169789266', // TODO: real phone / WhatsApp

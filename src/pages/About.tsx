@@ -26,17 +26,16 @@ export default function About() {
           <div className="about__copy enter">
             <p className="eyebrow">About</p>
             <h1 className="headline" style={{ marginBottom: 28 }}>
-              Patience, <span className="gradient-text">in two mediums.</span>
+              Patience, <span className="gradient-text">in graphite.</span>
             </h1>
             {/* TODO: replace with Tosin's own words */}
             <p>
-              <strong>{site.name}, known online as {site.brand},</strong> works in two crafts: realistic pencil drawing and
-              filmmaking.
+              <strong>{site.name}, known online as {site.brand},</strong> draws realistic portraits in charcoal and graphite.
             </p>
             <p>
               His drawings start with a photo and end hours later as charcoal and graphite on paper, layered until skin, fabric and
-              light look real enough to touch. His films bring the same patience to framing, light and the small moments
-              most people miss.
+              light look real enough to touch. Each one is drawn by hand from start to finish, with
+              the same care for the small details most people miss.
             </p>
             <div className="ctas" style={{ justifyContent: 'flex-start' }}>
               <Link to="/contact" className="btn">
@@ -55,8 +54,8 @@ export default function About() {
             <dd>Graphite, charcoal and pencil on paper</dd>
           </div>
           <div className="fact">
-            <dt>Film</dt>
-            <dd>Directing, camera, editing and colour</dd>
+            <dt>Commissions</dt>
+            <dd>Portraits from your photos, A4 to A2</dd>
           </div>
           <div className="fact">
             <dt>Based in</dt>

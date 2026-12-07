@@ -8,7 +8,6 @@ const year = new Date().getFullYear()
 
 const links = [
   { to: '/art', label: 'Art' },
-  { to: '/films', label: 'Films' },
   { to: '/services', label: 'Services' },
   { to: '/about', label: 'About' },
   { to: '/contact', label: 'Contact' },
@@ -103,7 +102,7 @@ export function Layout() {
             </ul>
           </div>
           <p className="footer__fine">
-            Copyright © {year} {site.name} · {site.brand}. All artwork and footage remain the property of the artist.
+            Copyright © {year} {site.name} · {site.brand}. All artwork remains the property of the artist.
           </p>
         </div>
       </footer>

@@ -21,8 +21,8 @@ export default function Services() {
         <section key={g.id} id={g.id} className={`section${i % 2 === 0 ? ' light' : ''}`}>
           <div className="container">
             <div className="center section-head reveal">
-              <p className="eyebrow">{g.id === 'drawing' ? 'Pencil commissions' : 'Video production'}</p>
-              <h2 className="headline">{g.id === 'drawing' ? 'Which size is right for you?' : 'Which shoot is right for you?'}</h2>
+              <p className="eyebrow">{g.title}</p>
+              <h2 className="headline">Which size is right for you?</h2>
               <p className="subhead">{g.intro}</p>
             </div>
             <Compare group={g} className="stagger" />

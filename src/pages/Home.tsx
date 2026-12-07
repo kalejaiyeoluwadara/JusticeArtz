@@ -1,14 +1,11 @@
-import { useRef, useState } from 'react'
+import { useRef } from 'react'
 import { motion } from 'motion/react'
 import { Link } from 'react-router-dom'
 import { artById, artworks } from '../data/artworks'
-import { films, type Film } from '../data/films'
 import { serviceGroups } from '../data/services'
 import { site } from '../data/site'
 import { Frame } from '../components/Frame'
-import { finishFor, isPlayable } from '../components/media'
-import { FilmPlayer, VideoFrame } from '../components/VideoFrame'
-import { Modal } from '../components/Modal'
+import { finishFor } from '../components/media'
 import { Gallery } from '../components/Gallery'
 import { Particles } from '../components/Particles'
 import { Compare, MoreLink } from '../components/Compare'
@@ -16,14 +13,11 @@ import { ScrollWords, ScrollZoom } from '../motion/scroll'
 import { useHeroScroll } from '../motion/hooks'
 
 export default function Home() {
-  const [playing, setPlaying] = useState<Film | null>(null)
   const heroArt = artById('pizzle')!
   const tileArt = artById('the-graduate')!
+  const latestArt = artById('the-guitarist')!
+  const statementArt = artById('the-family')!
   const selected = artworks.filter((a) => a.category !== 'In progress')
-  const featured = films.find((f) => f.featured) ?? films[0]
-  const others = films.filter((f) => f !== featured)
-  // "Latest film" tile: prefer a film that can actually play.
-  const secondFilm = others.find(isPlayable) ?? others[0] ?? featured
   const drawing = serviceGroups.find((g) => g.id === 'drawing')!
   const hero = useRef<HTMLElement>(null)
   const heroMotion = useHeroScroll(hero)
@@ -37,17 +31,17 @@ export default function Home() {
           <p className="eyebrow gradient-text">{site.brand}</p>
           <h1 className="headline-hero hero__title">
             <span className="line">
-              <span>Drawn in charcoal</span>
+              <span>Drawn by hand</span>
             </span>
             <span className="line" style={{ ['--l' as string]: 1 }}>
-              <span>and graphite.</span>
+              <span>in charcoal</span>
             </span>
             <span className="line" style={{ ['--l' as string]: 2 }}>
-              <span>Shot in light.</span>
+              <span>and graphite.</span>
             </span>
           </h1>
           <p className="subhead" style={{ margin: '0 auto' }}>
-            Pencil portraits and films by {site.name}.
+            Pencil portraits by {site.name}.
           </p>
           <div className="ctas">
             <Link to="/contact" className="btn">
@@ -64,7 +58,7 @@ export default function Home() {
       {/* Highlights */}
       <section className="section section--tight">
         <div className="container--wide">
-          <h2 className="headline reveal section-head">Two crafts. One eye.</h2>
+          <h2 className="headline reveal section-head">One craft. Every detail.</h2>
           <div className="bento">
             <div className="tile tile--wide tile--split reveal">
               <div>
@@ -87,21 +81,24 @@ export default function Home() {
               <MoreLink to="/services#drawing">See sizes</MoreLink>
             </div>
             <div className="tile reveal">
-              <p className="tile__kicker">Films</p>
-              <h3 className="tile__title">Shot, cut and graded in-house.</h3>
-              <ul className="tile__stack" aria-label="Film types">
-                <li>Weddings.</li>
-                <li>Music videos.</li>
-                <li>Documentaries.</li>
-                <li className="gradient-text">Brand films.</li>
+              <p className="tile__kicker">The medium</p>
+              <h3 className="tile__title">Nothing but pencil and patience.</h3>
+              <ul className="tile__stack" aria-label="Materials">
+                <li>Charcoal.</li>
+                <li>Graphite.</li>
+                <li>Pencil.</li>
+                <li className="gradient-text">Paper.</li>
               </ul>
-              <MoreLink to="/films">Watch the films</MoreLink>
             </div>
-            <div className="tile tile--wide reveal">
-              <p className="tile__kicker">Latest film</p>
-              <h3 className="tile__title">{secondFilm.title}</h3>
-              <div className="tile__media tile__media--bare">
-                <VideoFrame film={secondFilm} onPlay={setPlaying} />
+            <div className="tile tile--wide tile--split reveal">
+              <div>
+                <p className="tile__kicker">Latest piece</p>
+                <h3 className="tile__title">{latestArt.title}</h3>
+                <p className="tile__text">{latestArt.medium}.</p>
+                <MoreLink to="/art">See all drawings</MoreLink>
+              </div>
+              <div className="tile__art">
+                <Frame art={latestArt} finish="ebony" showLabel={false} sizes="260px" />
               </div>
             </div>
           </div>
@@ -123,15 +120,15 @@ export default function Home() {
         </Gallery>
       </section>
 
-      {/* Showreel */}
+      {/* Statement piece */}
       <section className="section">
         <div className="container--wide">
           <div className="center section-head reveal">
-            <p className="eyebrow">Showreel</p>
-            <h2 className="headline">Stories, in motion.</h2>
+            <p className="eyebrow">Statement piece</p>
+            <h2 className="headline">A whole family, by hand.</h2>
           </div>
-          <ScrollZoom>
-            <VideoFrame film={featured} size="feature" onPlay={setPlaying} />
+          <ScrollZoom className="statement">
+            <Frame art={statementArt} finish="oak" sizes="(max-width: 834px) 90vw, 760px" />
           </ScrollZoom>
         </div>
       </section>
@@ -144,14 +141,14 @@ export default function Home() {
           </div>
           <Compare group={drawing} className="stagger" />
           <p className="center" style={{ marginTop: 56 }}>
-            <MoreLink to="/services">Compare all services, including video</MoreLink>
+            <MoreLink to="/services">See all sizes and pricing</MoreLink>
           </p>
         </div>
       </section>
 
       {/* Finale */}
       <section className="finale">
-        <ScrollWords className="headline" parts={['Your story,', { text: 'in graphite or on film.', className: 'gradient-text' }]} />
+        <ScrollWords className="headline" parts={['Your story,', { text: 'in charcoal and graphite.', className: 'gradient-text' }]} />
         <div className="ctas reveal">
           <Link to="/contact" className="btn">
             Start a booking
@@ -159,10 +156,6 @@ export default function Home() {
           <MoreLink to="/services">See pricing</MoreLink>
         </div>
       </section>
-
-      <Modal open={!!playing} onClose={() => setPlaying(null)} label={playing?.title ?? 'Film'} wide>
-        {playing && <FilmPlayer film={playing} />}
-      </Modal>
     </>
   )
 }

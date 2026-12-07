@@ -1,6 +1,5 @@
 import { Link } from 'react-router-dom'
 import { artById } from '../data/artworks'
-import type { Film } from '../data/films'
 import type { Service, ServiceGroup } from '../data/services'
 import { Frame } from './Frame'
 import { Chevron } from './Icons'
@@ -13,26 +12,14 @@ const paper: Record<string, { w: number; art: string }> = {
   a3: { w: 112, art: 'mama' },
   a2: { w: 172, art: 'the-family' },
 }
-const filmTone: Record<string, Film['tone']> = { event: 'rose', music: 'steel', brand: 'amber' }
 
 function Visual({ s }: { s: Service }) {
   const p = paper[s.id]
-  if (p) {
-    const art = artById(p.art)
-    if (!art) return null
-    return (
-      <div className="compare__visual" style={{ ['--w' as string]: `${p.w}px` }}>
-        <Frame art={art} showLabel={false} sizes="200px" />
-      </div>
-    )
-  }
+  const art = p && artById(p.art)
+  if (!art) return null
   return (
-    <div className="compare__visual">
-      <div className={`reel reel--${filmTone[s.id] ?? 'amber'}`}>
-        <div className="reel__screen" aria-hidden="true">
-          <span className="reel__placeholder" />
-        </div>
-      </div>
+    <div className="compare__visual" style={{ ['--w' as string]: `${p.w}px` }}>
+      <Frame art={art} showLabel={false} sizes="200px" />
     </div>
   )
 }
