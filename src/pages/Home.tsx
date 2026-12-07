@@ -28,7 +28,7 @@ export default function Home() {
       <section className="hero" ref={hero}>
         <Particles />
         <motion.div className="hero__copy enter" style={heroMotion.copy}>
-          <p className="eyebrow gradient-text">{site.brand}</p>
+          <p className="eyebrow hero__brand gradient-text">Justice Artz</p>
           <h1 className="headline-hero hero__title">
             <span className="line">
               <span>Drawn by hand</span>

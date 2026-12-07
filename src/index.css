@@ -163,6 +163,16 @@ h3 {
   background-clip: text;
   color: transparent;
 }
+/* Hero signature: an italic serif for a more artful feel than the sans eyebrow. */
+.hero__brand {
+  font-family: 'Instrument Serif', 'Iowan Old Style', 'Palatino', Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(30px, 3.6vw, 46px);
+  line-height: 1.1;
+  letter-spacing: 0;
+  padding: 0 0.12em; /* keeps the italic overhang inside the gradient clip */
+}
 .muted {
   color: var(--grey);
 }
